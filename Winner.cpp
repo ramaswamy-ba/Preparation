@@ -14,7 +14,7 @@ constexpr uint64_t add_mod(uint64_t a, uint64_t b, uint64_t mod) noexcept {
 // O(1) bitwise rotation for k = 2 (requires n >= 1)
 constexpr uint64_t josephus_k2(uint64_t n) noexcept {
     const uint64_t highest_pow2 = std::bit_floor(n);
-    return ((n ^ highest_pow2) << 1) | 1ULL;
+    return ((n ^ highest_pow2) << 1) | 1ULL; // <-- 2L + 1
 }
 
 // O(k log n) batch-jump solver for large n, small k (requires n >= 1, k >= 3)
