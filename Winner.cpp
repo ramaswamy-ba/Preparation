@@ -36,6 +36,30 @@ constexpr uint64_t josephus_jump(uint64_t n, uint64_t k) noexcept {
     return survivor + 1;
 }
 
+constexpr int findWinnerKLogN(const size_t n, const size_t step) noexcept
+{
+    size_t winner =0;
+    size_t circularSize = 2;
+    while (circularSize <= n)
+    {
+        size_t step_until_wrap = (circularSize - winner -1 ) % (step -1);
+        size_t step_until_end = n - circularSize;
+        size_t jump = std::min(step_until_wrap, step_until_end);
+
+        // 1. Fast-forward through all non-wrapping steps
+        winner = winner + jump * step;
+        circularSize = circularSize + jump;
+
+         // 2. Apply the single wrap-around (or final n-th) recurrence step
+         winner = add_mod(winner, step % circularSize, circularSize);
+          ++circularSize;
+//• steps_until_wrap (safe_steps): Stops at the circle boundary (survivor >= circle_size).
+//• steps_until_end (n - circle_size): Stops at the target problem size (circle_size == n).
+//• jump: Takes whichever limit arrives first.
+    }
+    return winner + 1;
+}
+
 // O(n) linear DP solver for small n or large k (requires n >= 1, k >= 3)
 constexpr uint64_t josephus_linear(uint64_t n, uint64_t k) noexcept {
     uint64_t survivor = 0;
